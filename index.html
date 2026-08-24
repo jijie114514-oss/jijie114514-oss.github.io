@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>季节 // JI JIE — NETRUNNER PROFILE</title>
+<meta name="description" content="Ji Jie（季节）— 岭南大学社会数据科学学生，专注 AI、数据与游戏开发。">
+<meta name="theme-color" content="#0b0b10">
+<link rel="canonical" href="https://jijie114514-oss.github.io/">
+<meta property="og:title" content="季节 // JI JIE — NETRUNNER PROFILE">
+<meta property="og:description" content="Social Data Science × AI × Game Development">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jijie114514-oss.github.io/">
+<meta property="og:image" content="https://jijie114514-oss.github.io/avatar.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230b0b10'/><text x='2' y='12' font-size='10' fill='%23fcee0a' font-family='monospace'>J</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#fcee0a;
+  --cyan:#00f0ff;
+  --red:#ff003c;
+  --bg:#0b0b10;
+  --panel:#12121c;
+  --panel2:#181826;
+  --text:#d8d8e2;
+  --dim:#7a7a8c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Rajdhani','Noto Sans SC',sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+/* ===== 背景网格 + 扫描线 ===== */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    linear-gradient(rgba(0,240,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,240,255,.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;z-index:0;
+}
+.scanlines{
+  position:fixed;inset:0;pointer-events:none;z-index:999;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply;
+}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:998;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);}
+/* ===== 顶部 HUD ===== */
+.hud-top{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 24px;
+  background:linear-gradient(180deg,rgba(11,11,16,.95),rgba(11,11,16,.75));
+  border-bottom:1px solid rgba(252,238,10,.35);
+  backdrop-filter:blur(6px);
+}
+.hud-brand{font-family:'Orbitron';font-weight:900;font-size:15px;letter-spacing:2px;color:var(--yellow);}
+.hud-brand span{color:var(--cyan);}
+.hud-right{display:flex;align-items:center;gap:16px;}
+.hud-clock{font-family:'Share Tech Mono',monospace;color:var(--dim);font-size:12px;}
+/* 语言切换按钮 */
+.lang-toggle{
+  display:flex;border:1px solid var(--yellow);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+  overflow:hidden;cursor:pointer;user-select:none;
+}
+.lang-toggle div{
+  padding:4px 14px;font-family:'Orbitron';font-size:12px;font-weight:700;
+  color:var(--yellow);background:transparent;transition:all .15s;
+}
+.lang-toggle div.active{background:var(--yellow);color:#000;}
+/* ===== 导航 ===== */
+nav{
+  position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:100;
+  display:flex;flex-direction:column;gap:6px;padding-left:14px;
+}
+nav a{
+  font-family:'Orbitron';font-size:11px;letter-spacing:1px;text-decoration:none;
+  color:var(--dim);border-left:2px solid var(--dim);padding:4px 10px;
+  transition:all .2s;writing-mode:horizontal-tb;
+}
+nav a:hover,nav a.active{color:var(--yellow);border-left-color:var(--yellow);text-shadow:0 0 8px rgba(252,238,10,.6);}
+/* ===== 布局 ===== */
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:90px 24px 60px 90px;}
+section{margin-bottom:90px;scroll-margin-top:80px;}
+/* ===== 分区标题 ===== */
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:26px;}
+.sec-head .tag{
+  font-family:'Orbitron';font-weight:900;font-size:13px;color:#000;background:var(--yellow);
+  padding:3px 12px;letter-spacing:2px;
+  clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+}
+.sec-head h2{
+  font-family:'Orbitron';font-weight:700;font-size:clamp(20px,3vw,28px);
+  color:#fff;letter-spacing:3px;text-transform:uppercase;
+}
+.sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(252,238,10,.5),transparent);}
+/* ===== HERO ===== */
+.hero{display:flex;gap:40px;align-items:center;flex-wrap:wrap;min-height:70vh;}
+.avatar-wrap{position:relative;width:250px;height:320px;flex-shrink:0;}
+.avatar-frame{
+  position:absolute;inset:0;
+  clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);
+  border:2px solid var(--yellow);
+  overflow:hidden;background:var(--panel);
+}
+.avatar-frame img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(1.1);display:block;}
+.avatar-frame::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 60%,rgba(252,238,10,.12));
+  pointer-events:none;
+}
+.avatar-scan{
+  position:absolute;left:0;right:0;height:3px;background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);opacity:.8;
+  animation:scan 3.5s ease-in-out infinite;
+}
+@keyframes scan{0%,100%{top:8%;}50%{top:90%;}}
+.avatar-corner{position:absolute;width:26px;height:26px;border:2px solid var(--cyan);}
+.ac-tl{top:-6px;left:-6px;border-right:none;border-bottom:none;}
+.ac-br{bottom:-6px;right:-6px;border-left:none;border-top:none;}
+.avatar-label{
+  position:absolute;bottom:-28px;left:0;font-family:'Share Tech Mono',monospace;
+  font-size:11px;color:var(--cyan);letter-spacing:1px;
+}
+.hero-info{flex:1;min-width:300px;}
+.hero-sub{font-family:'Share Tech Mono',monospace;color:var(--cyan);font-size:13px;letter-spacing:2px;margin-bottom:8px;}
+h1.glitch{
+  font-family:'Orbitron';font-weight:900;font-size:clamp(38px,6vw,64px);
+  color:#fff;line-height:1.05;position:relative;letter-spacing:2px;
+}
+h1.glitch .zh{display:block;font-family:'Noto Sans SC';font-weight:700;font-size:.55em;color:var(--yellow);margin-top:6px;letter-spacing:12px;}
+.glitch::before,.glitch::after{
+  content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;
+}
+.glitch::before{color:var(--red);clip-path:inset(20% 0 60% 0);animation:glitch1 2.8s infinite linear alternate-reverse;opacity:.75;}
+.glitch::after{color:var(--cyan);clip-path:inset(60% 0 15% 0);animation:glitch2 3.4s infinite linear alternate-reverse;opacity:.75;}
+@keyframes glitch1{0%{transform:translate(0);}20%{transform:translate(-3px,1px);}40%{transform:translate(2px,-1px);}60%{transform:translate(-2px,0);}80%{transform:translate(3px,1px);}100%{transform:translate(0);}}
+@keyframes glitch2{0%{transform:translate(0);}25%{transform:translate(3px,-1px);}50%{transform:translate(-2px,1px);}75%{transform:translate(2px,1px);}100%{transform:translate(0);}}
+.typing{
+  font-family:'Share Tech Mono',monospace;font-size:clamp(14px,2vw,18px);
+  color:var(--text);margin-top:18px;min-height:28px;
+}
+.typing .cursor{display:inline-block;width:9px;height:1.1em;background:var(--yellow);vertical-align:text-bottom;animation:blink .8s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
+.chip{
+  font-family:'Share Tech Mono',monospace;font-size:12px;padding:5px 12px;
+  border:1px solid rgba(0,240,255,.5);color:var(--cyan);
+  clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+  background:rgba(0,240,255,.06);
+}
+.chip.y{border-color:rgba(252,238,10,.5);color:var(--yellow);background:rgba(252,238,10,.06);}
+/* ===== 面板通用 ===== */
+.panel{
+  background:linear-gradient(135deg,var(--panel),var(--panel2));
+  border:1px solid rgba(255,255,255,.08);
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  padding:22px 26px;position:relative;
+}
+.panel::before{
+  content:'';position:absolute;top:0;left:0;width:60px;height:2px;background:var(--yellow);
+}
+/* ===== 属性条 ===== */
+.attr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;}
+.attr{padding:14px 18px;}
+.attr-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+.attr-name{font-family:'Orbitron';font-weight:700;font-size:14px;letter-spacing:1px;color:#fff;}
+.attr-name small{display:block;font-family:'Noto Sans SC';font-weight:400;font-size:11px;color:var(--dim);letter-spacing:0;}
+.attr-lvl{font-family:'Share Tech Mono',monospace;color:var(--yellow);font-size:14px;}
+.bar{display:flex;gap:4px;}
+.seg{height:10px;flex:1;background:rgba(255,255,255,.08);clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%);}
+.seg.on{background:var(--yellow);box-shadow:0 0 6px rgba(252,238,10,.5);}
+.seg.on.c{background:var(--cyan);box-shadow:0 0 6px rgba(0,240,255,.5);}
+.attr-note{font-size:12px;color:var(--dim);margin-top:8px;font-family:'Share Tech Mono',monospace;}
+/* ===== 任务日志 ===== */
+.quest{margin-bottom:16px;padding-left:20px;position:relative;}
+.quest::before{
+  content:'';position:absolute;left:0;top:6px;bottom:6px;width:3px;background:var(--dim);
+}
+.quest.main::before{background:var(--yellow);box-shadow:0 0 8px rgba(252,238,10,.6);}
+.quest.side::before{background:var(--cyan);}
+.quest.done::before{background:#3ddc84;}
+.quest-type{
+  font-family:'Orbitron';font-size:10px;font-weight:700;letter-spacing:2px;
+  padding:2px 8px;display:inline-block;margin-bottom:6px;
+  clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);
+}
+.quest.main .quest-type{background:var(--yellow);color:#000;}
+.quest.side .quest-type{background:var(--cyan);color:#000;}
+.quest.done .quest-type{background:#3ddc84;color:#000;}
+.quest h3{font-family:'Rajdhani','Noto Sans SC';font-weight:700;font-size:19px;color:#fff;}
+.quest .meta{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--dim);margin:2px 0 8px;}
+.quest ul{list-style:none;}
+.quest li{padding:3px 0 3px 18px;position:relative;font-size:15px;}
+.quest li::before{content:'▸';position:absolute;left:0;color:var(--yellow);}
+/* ===== 项目卡 ===== */
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;}
+.item-card{transition:transform .2s,box-shadow .2s;}
+.item-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(252,238,10,.12);}
+.rarity{font-family:'Orbitron';font-size:10px;font-weight:700;letter-spacing:2px;float:right;}
+.r-leg{color:#ff9f1c;}.r-epic{color:#c77dff;}.r-rare{color:#00f0ff;}
+.item-card h3{font-family:'Orbitron';font-size:16px;color:#fff;margin:4px 0 2px;}
+.item-card .sub{font-family:'Noto Sans SC';font-size:13px;color:var(--yellow);margin-bottom:10px;}
+.item-card p{font-size:14px;color:var(--text);}
+.item-card .stats{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--cyan);margin-top:12px;border-top:1px dashed rgba(255,255,255,.15);padding-top:10px;}
+.item-card .tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.item-card .tags span{font-size:11px;font-family:'Share Tech Mono',monospace;padding:2px 8px;background:rgba(255,255,255,.07);color:var(--dim);}
+/* ===== 爱好 ===== */
+.hobby-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.hobby{text-align:center;padding:26px 16px;}
+.hobby .icon{font-size:36px;margin-bottom:10px;filter:drop-shadow(0 0 8px rgba(252,238,10,.5));}
+.hobby h4{font-family:'Orbitron';font-size:14px;color:#fff;letter-spacing:1px;}
+.hobby p{font-size:13px;color:var(--dim);margin-top:4px;}
+/* ===== 联系 ===== */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+.contact-card{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);transition:all .2s;}
+.contact-card:hover{border-color:var(--yellow);}
+.contact-card .ci{font-family:'Orbitron';font-weight:900;font-size:18px;color:var(--yellow);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--yellow);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);}
+.contact-card b{display:block;font-family:'Orbitron';font-size:13px;color:#fff;}
+.contact-card span{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--dim);}
+footer{text-align:center;padding:30px 0 10px;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--dim);}
+footer .y{color:var(--yellow);}
+/* ===== 出现动画 ===== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;}
+.reveal.visible{opacity:1;transform:none;}
+/* ===== 双语 ===== */
+[lang-block]{display:none;}
+body.zh [lang-block="zh"]{display:block;}
+body.en [lang-block="en"]{display:block;}
+span[lang-block]{display:none;}
+body.zh span[lang-block="zh"]{display:inline;}
+body.en span[lang-block="en"]{display:inline;}
+/* ===== 启动画面 ===== */
+#boot{
+  position:fixed;inset:0;background:#000;z-index:1000;display:flex;
+  align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  transition:opacity .5s;font-family:'Share Tech Mono',monospace;
+}
+#boot .logo{font-family:'Orbitron';font-weight:900;font-size:26px;color:var(--yellow);letter-spacing:4px;}
+#boot .bar-wrap{width:260px;height:4px;background:rgba(255,255,255,.1);}
+#boot .bar-fill{height:100%;width:0;background:var(--yellow);box-shadow:0 0 10px var(--yellow);}
+#boot .msg{font-size:12px;color:var(--dim);}
+@media(max-width:768px){
+  nav{display:none;}
+  main{padding-left:24px;}
+  .hud-clock{display:none;}
+}
+</style>
+</head>
+<body class="zh">
+
+<div id="boot">
+  <div class="logo">JI JIE<span style="color:var(--cyan)">.OS</span></div>
+  <div class="bar-wrap"><div class="bar-fill" id="bootFill"></div></div>
+  <div class="msg" id="bootMsg">INITIALIZING...</div>
+</div>
+
+<div class="scanlines"></div>
+<div class="vignette"></div>
+
+<header class="hud-top">
+  <div class="hud-brand">JI JIE<span> // </span>NETRUNNER</div>
+  <div class="hud-right">
+    <div class="hud-clock" id="clock">--:--:--</div>
+    <div class="lang-toggle" id="langToggle">
+      <div data-lang="zh" class="active">中文</div>
+      <div data-lang="en">EN</div>
+    </div>
+  </div>
+</header>
+
+<nav id="nav">
+  <a href="#profile">01 PROFILE</a>
+  <a href="#attributes">02 STATS</a>
+  <a href="#quests">03 JOURNAL</a>
+  <a href="#inventory">04 PROJECTS</a>
+  <a href="#hobbies">05 LIFE</a>
+  <a href="#contact">06 LINK</a>
+</nav>
+
+<main>
+
+<!-- ============ 01 PROFILE ============ -->
+<section id="profile" class="hero">
+  <div class="avatar-wrap reveal">
+    <div class="avatar-frame">
+      <img src="avatar.jpg" alt="Ji Jie">
+      <div class="avatar-scan"></div>
+    </div>
+    <div class="avatar-corner ac-tl"></div>
+    <div class="avatar-corner ac-br"></div>
+    <div class="avatar-label">ID: JI_JIE // SCAN OK</div>
+  </div>
+  <div class="hero-info reveal">
+    <div class="hero-sub">// PERSONAL DATABASE v3.0 — ACCESS GRANTED</div>
+    <h1 class="glitch" data-text="JI JIE">JI JIE<span class="zh">季　节</span></h1>
+    <div class="typing"><span id="typeText"></span><span class="cursor"></span></div>
+    <div class="hero-chips">
+      <div class="chip y">📍 HONG KONG / SHENZHEN</div>
+      <div class="chip"><span lang-block="zh">岭南大学 · 社会数据科学 · Y3</span><span lang-block="en">Lingnan Univ · Social Data Science · Y3</span></div>
+      <div class="chip">CLASS: NETRUNNER</div>
+      <div class="chip y"><span lang-block="zh">状态： 开放实习/合作</span><span lang-block="en">STATUS: OPEN TO INTERN/CO-OP</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 ATTRIBUTES ============ -->
+<section id="attributes">
+  <div class="sec-head reveal">
+    <div class="tag">02</div>
+    <h2><span lang-block="zh">属性面板</span><span lang-block="en">ATTRIBUTES</span></h2>
+    <div class="line"></div>
+  </div>
+  <div class="attr-grid">
+    <div class="panel attr reveal">
+      <div class="attr-head"><div class="attr-name">PYTHON<small><span lang-block="zh">主力语言 · 数据分析/后端/AI</span><span lang-block="en">Main · Data / Backend / AI</span></small></div><div class="attr-lvl">LVL 8</div></div>
+      <div class="bar"><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg"></div><div class="seg"></div></div>
+      <div class="attr-note">Flask · SocketIO · Pandas · Automation</div>
+    </div>
+    <div class="panel attr reveal">
+      <div class="attr-head"><div class="attr-name">C++<small><span lang-block="zh">系统编程 · 算法基础</span><span lang-block="en">Systems · Algorithms</span></small></div><div class="attr-lvl">LVL 7</div></div>
+      <div class="bar"><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
+      <div class="attr-note">OOP · Data Structures · Performance</div>
+    </div>
+    <div class="panel attr reveal">
+      <div class="attr-head"><div class="attr-name">JAVASCRIPT<small><span lang-block="zh">Node.js · Bot 引擎 · 工具链</span><span lang-block="en">Node.js · Bot Engine · Tooling</span></small></div><div class="attr-lvl">LVL 7</div></div>
+      <div class="bar"><div class="seg on c"></div><div class="seg on c"></div><div class="seg on c"></div><div class="seg on c"></div><div class="seg on c"></div><div class="seg on c"></div><div class="seg on c"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
+      <div class="attr-note">Node.js · Mineflayer · NBT Parsing</div>
+    </div>
+    <div class="panel attr reveal">
+      <div class="attr-head"><div class="attr-name">JAVA<small><span lang-block="zh">Minecraft NeoForge 模组开发</span><span lang-block="en">Minecraft NeoForge Modding</span></small></div><div class="attr-lvl">LVL 6</div></div>
+      <div class="bar"><div class="seg on c"></div><div class="seg on c"></div><div class="seg on c"></div><div class="seg on c"></div><div class="seg on c"></div><div class="seg on c"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
+      <div class="attr-note">NeoForge · Gradle · Entity AI</div>
+    </div>
+    <div class="panel attr reveal">
+      <div class="attr-head"><div class="attr-name">DATA SCIENCE<small><span lang-block="zh">社会数据科学 · 统计与可视化</span><span lang-block="en">Stats · Visualization · SQL</span></small></div><div class="attr-lvl">LVL 7</div></div>
+      <div class="bar"><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
+      <div class="attr-note">Statistics · SQL · Data Viz</div>
+    </div>
+    <div class="panel attr reveal">
+      <div class="attr-head"><div class="attr-name">AI TOOLING<small><span lang-block="zh">LLM 工程 · Agent 工作流</span><span lang-block="en">LLM Eng · Agent Workflows</span></small></div><div class="attr-lvl">LVL 8</div></div>
+      <div class="bar"><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg"></div><div class="seg"></div></div>
+      <div class="attr-note">Prompt Eng · Multi-Agent · MCP</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 QUESTS ============ -->
+<section id="quests">
+  <div class="sec-head reveal">
+    <div class="tag">03</div>
+    <h2><span lang-block="zh">任务日志</span><span lang-block="en">JOURNAL</span></h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="panel quest main reveal">
+    <div class="quest-type"><span lang-block="zh">主线任务 · 进行中</span><span lang-block="en">MAIN QUEST · ACTIVE</span></div>
+    <h3><span lang-block="zh">AI 游戏开发实习 — 深圳初创公司</span><span lang-block="en">AI Game Dev Intern — Shenzhen Startup</span></h3>
+    <div class="meta">2026.08 // SHENZHEN // GAME_DEV + AI</div>
+    <ul>
+      <li lang-block="zh">设计并实现「AI 在 Minecraft 内自动建造地图」双路线管线（Litematic 解析路线 + Bot 引擎路线）</li>
+      <li lang-block="en">Designed a dual-pipeline system for AI-driven map building in Minecraft (Litematic parsing + bot engine)</li>
+      <li lang-block="zh">独立交付完整学习包、可视化成果与 Mac 客户端，撰写交接文档</li>
+      <li lang-block="en">Independently delivered the full learning package, visualizations, Mac client & handover docs</li>
+    </ul>
+  </div>
+
+  <div class="panel quest side reveal">
+    <div class="quest-type"><span lang-block="zh">支线任务 · 已完成</span><span lang-block="en">SIDE JOB · COMPLETED</span></div>
+    <h3><span lang-block="zh">中信证券 · 金华营业部销售实习</span><span lang-block="en">CITIC Securities · Sales Intern, Jinhua Branch</span></h3>
+    <div class="meta">2026.07 // JINHUA // FINANCE</div>
+    <ul>
+      <li lang-block="zh">参与营业部销售业务，接触金融产品与客户服务体系</li>
+      <li lang-block="en">Supported sales operations; hands-on exposure to financial products & client services</li>
+    </ul>
+  </div>
+
+  <div class="panel quest main reveal">
+    <div class="quest-type"><span lang-block="zh">主线任务 · 进行中</span><span lang-block="en">MAIN QUEST · ACTIVE</span></div>
+    <h3><span lang-block="zh">岭南大学（香港）· 社会数据科学 三年级</span><span lang-block="en">Lingnan University (HK) · BSc Social Data Science, Year 3</span></h3>
+    <div class="meta">2024 — PRESENT // HONG KONG // EDUCATION</div>
+    <ul>
+      <li lang-block="zh">跨学科训练：统计学 × 计算机 × 社会科学，聚焦数据驱动的社会洞察</li>
+      <li lang-block="en">Interdisciplinary training: Statistics × CS × Social Sciences — data-driven social insight</li>
+    </ul>
+  </div>
+
+  <div class="panel quest done reveal">
+    <div class="quest-type"><span lang-block="zh">成就解锁</span><span lang-block="en">ACHIEVEMENTS UNLOCKED</span></div>
+    <h3><span lang-block="zh">奖杯陈列室</span><span lang-block="en">Trophy Room</span></h3>
+    <div class="meta">// COLLECTIBLES</div>
+    <ul>
+      <li lang-block="zh">🏆 校长荣誉名单（Principal's Honours List）— 香港大学专业进修学院保良局何鸿燊社区书院，高级文凭一年级</li>
+      <li lang-block="en">🏆 Principal's Honours List — Year 1, Higher Diploma in Business Management, HKU SPACE Po Leung Kuk Stanley Ho Community College</li>
+      <li lang-block="zh">🤝 香港中文大学 HK4FAMILIES 论坛志愿者表彰（2025.01）</li>
+      <li lang-block="en">🤝 Certificate of Appreciation, HK4FAMILIES Conference @ CUHK (Jan 2025)</li>
+      <li lang-block="zh">💡 Code For Good 挑战赛参赛者 — J.P. Morgan</li>
+      <li lang-block="en">💡 Code For Good Challenge Participant — J.P. Morgan</li>
+      <li lang-block="zh">📈 商业案例分析竞赛多次参赛（线上 + 线下）</li>
+      <li lang-block="en">📈 Multiple business case competitions (online & on-site)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 04 INVENTORY ============ -->
+<section id="inventory">
+  <div class="sec-head reveal">
+    <div class="tag">04</div>
+    <h2><span lang-block="zh">装备库 · 项目</span><span lang-block="en">INVENTORY · PROJECTS</span></h2>
+    <div class="line"></div>
+  </div>
+  <div class="inv-grid">
+
+    <div class="panel item-card reveal">
+      <span class="rarity r-leg">◆ LEGENDARY</span>
+      <h3>MC-BUILD-ENGINE v4.1</h3>
+      <div class="sub"><span lang-block="zh">Minecraft 自动化建造引擎</span><span lang-block="en">Automated Minecraft Build Engine</span></div>
+      <p lang-block="zh">从 .litematic 模型解析到游戏内一键建造的全链路系统：NBT 解析 → 地形扫描 → 贪心矩形合并 → 流式命令下发 → 四类错误验证。5365 方块建筑 11.3 秒建成，比初版快 3 倍，零 OOM。</p>
+      <p lang-block="en">End-to-end pipeline from .litematic model to in-game build: NBT parsing → terrain scan → greedy mesh merging → streamed commands → 4-type verification. A 5,365-block building in 11.3s — 3× faster than v1, zero OOM.</p>
+      <div class="stats">▸ 3× SPEEDUP ▸ 13% FILL RATIO ▸ AUTO DOOR-HINGE ▸ 0 OOM</div>
+      <div class="tags"><span>Node.js</span><span>Mineflayer</span><span>NBT</span><span>Algorithms</span></div>
+    </div>
+
+    <div class="panel item-card reveal">
+      <span class="rarity r-epic">◆ EPIC</span>
+      <h3>ZAAT MOD PACK</h3>
+      <div class="sub"><span lang-block="zh">Minecraft NeoForge 模组系列</span><span lang-block="en">Minecraft NeoForge Mod Series</span></div>
+      <p lang-block="zh">自研 NeoForge 模组：掠夺者 vs 猪灵战争事件、村庄军队与收购系统等玩法模组，含实体 AI、事件调度与客户端打包交付。</p>
+      <p lang-block="en">Custom NeoForge mods: Pillager-vs-Piglin war events, village army & buyout systems — entity AI, event scheduling, and packaged client delivery.</p>
+      <div class="stats">▸ ENTITY AI ▸ EVENT SYSTEM ▸ CLIENT DELIVERY</div>
+      <div class="tags"><span>Java</span><span>NeoForge</span><span>Gradle</span></div>
+    </div>
+
+    <div class="panel item-card reveal">
+      <span class="rarity r-epic">◆ EPIC</span>
+      <h3>MULTIPLAYER SNAKE</h3>
+      <div class="sub"><span lang-block="zh">实时联机贪吃蛇</span><span lang-block="en">Real-time Multiplayer Snake</span></div>
+      <p lang-block="zh">Flask + Socket.IO 实现的实时联机贪吃蛇：服务端权威游戏循环、方向队列防回头杀、WebSocket 低延迟同步。</p>
+      <p lang-block="en">Real-time multiplayer snake built with Flask + Socket.IO: server-authoritative game loop, direction queue, low-latency WebSocket sync.</p>
+      <div class="stats">▸ WEBSOCKET ▸ SERVER-AUTH LOOP ▸ REALTIME</div>
+      <div class="tags"><span>Python</span><span>Flask</span><span>Socket.IO</span></div>
+    </div>
+
+    <div class="panel item-card reveal">
+      <span class="rarity r-rare">◆ RARE</span>
+      <h3>AI MAP-BUILD TOOLKIT</h3>
+      <div class="sub"><span lang-block="zh">AI 建造地图双路线学习包</span><span lang-block="en">Dual-Pipeline AI Map-Build Learning Kit</span></div>
+      <p lang-block="zh">实习期间沉淀的完整学习包：双路线对比报告、Litematic 可视化、课程场景交付（Lesson 10–39）与安装清单，供团队后续接手。</p>
+      <p lang-block="en">A complete handover toolkit from my internship: dual-pipeline comparison report, Litematic visualizations, lesson scene deliveries (10–39) and install checklists.</p>
+      <div class="stats">▸ 30+ LESSONS ▸ VISUALIZATION ▸ DOCS</div>
+      <div class="tags"><span>Python</span><span>Tooling</span><span>Technical Writing</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 05 HOBBIES ============ -->
+<section id="hobbies">
+  <div class="sec-head reveal">
+    <div class="tag">05</div>
+    <h2><span lang-block="zh">离线模式</span><span lang-block="en">OFFLINE MODE</span></h2>
+    <div class="line"></div>
+  </div>
+  <div class="hobby-grid">
+    <div class="panel hobby reveal">
+      <div class="icon">🏸</div>
+      <h4><span lang-block="zh">羽毛球</span><span lang-block="en">BADMINTON</span></h4>
+      <p lang-block="zh">球场上的走位和反应，和写代码一样讲究预判</p>
+      <p lang-block="en">Footwork and reflexes — anticipation matters on court as in code</p>
+    </div>
+    <div class="panel hobby reveal">
+      <div class="icon">🎮</div>
+      <h4><span lang-block="zh">英雄联盟</span><span lang-block="en">LEAGUE OF LEGENDS</span></h4>
+      <p lang-block="zh">Summoner's Rift 常驻玩家，团队配合至上</p>
+      <p lang-block="en">Regular on Summoner's Rift — teamwork above all</p>
+    </div>
+    <div class="panel hobby reveal">
+      <div class="icon">⛏️</div>
+      <h4>MINECRAFT</h4>
+      <p lang-block="zh">不只是玩——研究它的内部机制并改造它</p>
+      <p lang-block="en">Not just playing — reverse-engineering and modding it</p>
+    </div>
+    <div class="panel hobby reveal">
+      <div class="icon">🤖</div>
+      <h4>AI × GAMES</h4>
+      <p lang-block="zh">让 AI 学会玩游戏、建造世界，是我的长期副本</p>
+      <p lang-block="en">Teaching AI to play and build worlds — my long-term raid</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 CONTACT ============ -->
+<section id="contact">
+  <div class="sec-head reveal">
+    <div class="tag">06</div>
+    <h2><span lang-block="zh">建立连接</span><span lang-block="en">ESTABLISH LINK</span></h2>
+    <div class="line"></div>
+  </div>
+  <div class="contact-grid">
+    <a class="panel contact-card reveal" href="https://github.com/jijie114514-oss" target="_blank" rel="noopener noreferrer">
+      <div class="ci">GH</div>
+      <div><b>GitHub</b><span>github.com/jijie114514-oss</span></div>
+    </a>
+    <a class="panel contact-card reveal" href="mailto:jijie114514@gmail.com">
+      <div class="ci">@</div>
+      <div><b>Email</b><span>jijie114514@gmail.com</span></div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="y">///</span> © 2026 JI JIE — BUILT IN NIGHT CITY · HONG KONG <span class="y">///</span><br>
+  NO CORPOS WERE HARMED IN THE MAKING OF THIS PAGE
+</footer>
+
+</main>
+
+<script>
+// ===== 启动画面 =====
+(function(){
+  const fill=document.getElementById('bootFill'),msg=document.getElementById('bootMsg'),boot=document.getElementById('boot');
+  const msgs=['INITIALIZING...','LOADING NEURAL LINK...','DECRYPTING PROFILE...','ACCESS GRANTED'];
+  let p=0,i=0;
+  const t=setInterval(()=>{
+    p+=Math.random()*22;
+    if(p>100)p=100;
+    fill.style.width=p+'%';
+    if(p>25*(i+1)&&i<msgs.length-1){i++;msg.textContent=msgs[i];}
+    if(p>=100){clearInterval(t);setTimeout(()=>{boot.style.opacity='0';setTimeout(()=>boot.remove(),500);},350);}
+  },120);
+})();
+
+// ===== 语言切换 =====
+const body=document.body;
+document.getElementById('langToggle').addEventListener('click',()=>{
+  const toEn=body.classList.contains('zh');
+  body.classList.toggle('zh',!toEn);
+  body.classList.toggle('en',toEn);
+  document.querySelectorAll('.lang-toggle div').forEach(d=>d.classList.toggle('active',(d.dataset.lang==='en')===toEn));
+  document.documentElement.lang=toEn?'en':'zh';
+  restartTyping();
+});
+
+// ===== 打字机 =====
+const phrases={
+  zh:['> 社会数据科学 · 大三在读','> AI × 游戏开发 工程师','> Minecraft 模组 & 建造引擎作者','> 正在接入夜之城网络…'],
+  en:['> Social Data Science · Year 3','> AI × Game Dev Engineer','> Minecraft Modder & Build-Engine Author','> Jacking into the net…']
+};
+let typeTimer=null,charIdx=0,phraseIdx=0;
+function typeStep(){
+  const list=body.classList.contains('zh')?phrases.zh:phrases.en;
+  const el=document.getElementById('typeText');
+  const cur=list[phraseIdx%list.length];
+  if(charIdx<=cur.length){
+    el.textContent=cur.slice(0,charIdx++);
+    typeTimer=setTimeout(typeStep,45);
+  }else{
+    typeTimer=setTimeout(()=>{charIdx=0;phraseIdx++;typeStep();},2200);
+  }
+}
+function restartTyping(){clearTimeout(typeTimer);charIdx=0;phraseIdx=0;document.getElementById('typeText').textContent='';typeStep();}
+typeStep();
+
+// ===== 时钟 =====
+setInterval(()=>{
+  const d=new Date();
+  document.getElementById('clock').textContent=
+    String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');
+},1000);
+
+// ===== 出现动画 =====
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ===== 导航高亮 =====
+const navLinks=document.querySelectorAll('nav a');
+const secs=[...document.querySelectorAll('section')];
+window.addEventListener('scroll',()=>{
+  let cur=0;
+  secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<window.innerHeight*.4)cur=i;});
+  navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
+},{passive:true});
+</script>
+</body>
+</html>

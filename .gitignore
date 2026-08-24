@@ -1,0 +1,11 @@
+# Local packages and temporary files
+github-profile-package.zip
+*.auth-state.json
+.agent-browser/
+work/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
